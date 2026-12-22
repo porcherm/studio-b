@@ -1,6 +1,6 @@
 {
   "name": "studio-b",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Demonstração comercial não oficial — Studio B Cachoeirinha",
   "scripts": {
     "test": "node tests.mjs",
