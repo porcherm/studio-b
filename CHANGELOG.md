@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 — 22/12/2026
+
+- Polimento tipográfico: rótulos pequenos (etiquetas, eyebrows, botões, menu e perguntas) deixam de usar maiúsculas com espaçamento largo e passam a caixa normal, com no mínimo 13 px.
+
 ## 1.2.0 — 22/12/2026
 
 - Redesign visual exclusivo: conceito revista editorial: marfim, berinjela e rosé; assinatura visual: índice numerado de serviços e letra B gigante.

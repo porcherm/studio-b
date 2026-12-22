@@ -1148,3 +1148,10 @@ footer .btn.btn-secondary:hover {
   color: #fff;
   border-color: #fff;
 }
+
+/* Polimento: rótulos pequenos em caixa normal, sem tracking largo (legibilidade) */
+.studio .eyebrow, .studio .tag, .studio .offer-card .tag, .studio .btn, .studio nav a, .studio summary, .studio .offer-actions, .studio .steps li::before {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.studio .tag, .studio .offer-card .tag, .studio .eyebrow { font-size: 0.8125rem; }
