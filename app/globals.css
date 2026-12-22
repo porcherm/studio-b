@@ -770,55 +770,24 @@ select {
   }
 }
 
-:root {
-  --primary: #8c4563;
-  --dark: #35212d;
-  --background: #fff8fa;
-  --ink: #37232c;
-  --surface: #f3e1e8;
-  --muted: #6c5160;
-  --button-text: #fff;
-}
-.studio {
-  --button-radius: 40px;
-  --image-radius: 52% 52% 10px 10px;
-  --card-radius: 24px;
-  --icon-radius: 50%;
-}
-.studio h1,
-.studio h2 {
-  font-family: var(--serif), Georgia, serif;
-  font-weight: 600;
-  line-height: 1;
-}
-.studio-hero {
-  background: #f4e4eb;
-}
-.studio-hero .hero-inner {
-  grid-template-columns: 0.85fr 1fr;
-  gap: clamp(2rem, 6vw, 6rem);
-}
-.studio-hero .photo {
-  border: 8px solid #fff8fa;
-}
-.studio .editorial {
-  border-bottom: 1px solid #e4c5d2;
-}
-.studio .offer-card {
-  background: #fff;
-  border-color: #e7ccd8;
-}
-.info-stack {
+/* Blocos auxiliares de estrutura (cada tema os personaliza abaixo) */
+.info-stack,
+.pickup-flow,
+.clinical-list {
   display: grid;
   gap: 1rem;
 }
-.info-stack > div {
+.info-stack > div,
+.pickup-flow > div,
+.clinical-list > div {
   padding: 1.2rem;
   border: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
   border-radius: var(--card-radius, 14px);
-  background: var(--background);
+  background: var(--card-bg, var(--background));
 }
-.info-stack p {
+.info-stack p,
+.pickup-flow p,
+.clinical-list p {
   margin-top: 0.5rem;
   color: var(--muted);
 }
@@ -838,18 +807,344 @@ select {
   .editorial {
     grid-template-columns: 1fr;
   }
-  .hero-inner:has(> .photo:first-child) > .hero-copy {
-    grid-row: 1;
+}
+
+footer .btn.btn-secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  box-shadow: none;
+}
+footer .btn.btn-secondary:hover {
+  background: transparent;
+  color: inherit;
+  transform: none;
+  text-decoration: underline;
+}
+
+/* Menu do celular: abre com mola a partir do botão e os links entram em cascata;
+   o link atual vira uma pílula (mesmo recurso de "rótulo que se expande" do app de orçamentos). */
+@media (max-width: 700px) {
+  nav {
+    --mola: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+    transform-origin: top right;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease-in,
+      visibility 0s;
   }
-  .hero-inner:has(> .photo:first-child) > .photo {
-    grid-row: 2;
+  nav.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.45s var(--mola),
+      visibility 0s;
+  }
+  nav a {
+    border-bottom: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      background-color 0.25s ease;
+  }
+  nav.open a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease calc(var(--i, 0) * 55ms + 80ms),
+      transform 0.45s var(--mola) calc(var(--i, 0) * 55ms + 80ms),
+      background-color 0.25s ease;
+  }
+  nav a:nth-child(2) { --i: 1; }
+  nav a:nth-child(3) { --i: 2; }
+  nav a:nth-child(4) { --i: 3; }
+  nav a:nth-child(5) { --i: 4; }
+  nav a:nth-child(6) { --i: 5; }
+  nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  nav a:active {
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  nav,
+  nav.open,
+  nav a,
+  nav.open a {
+    transition: none;
+    transform: none;
   }
 }
 
+/* Studio B — salão e barbearia editorial: marfim, berinjela e blush.
+   Assinatura: serviços em índice numerado, como sumário de revista, e letra B gigante. */
+:root {
+  --primary: #4a2142;
+  --dark: #2b1227;
+  --background: #fbf6ef;
+  --ink: #2b1227;
+  --surface: #f2dcdc;
+  --muted: #5e4757;
+  --button-text: #fff;
+  --blush: #e8bfc3;
+}
+.studio {
+  --button-radius: 0;
+  --image-radius: 0;
+  --card-radius: 0;
+  --icon-radius: 50%;
+  --footer-bg: #2b1227;
+  --card-bg: transparent;
+}
+.studio h1,
+.studio h2,
+.studio h3,
+.studio .brand strong {
+  font-family: var(--serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.studio h1 {
+  font-size: clamp(3.6rem, 9vw, 8rem);
+  line-height: 0.9;
+  max-width: 9ch;
+}
+.studio h2 {
+  font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+  line-height: 0.96;
+}
+.studio h3 {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+.studio .eyebrow {
+  letter-spacing: 0.2em;
+  font-size: 0.74rem;
+  color: var(--ink);
+}
+.studio .btn {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.studio .btn-secondary {
+  border-color: var(--ink);
+}
+.studio .btn-secondary:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.studio .demo-notice {
+  background: #1a0a17;
+}
+
+/* Cabeçalho minimalista */
+.studio header {
+  background: var(--background);
+  border-bottom: 1px solid var(--ink);
+}
+.studio .brand-mark {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-weight: 400;
+}
+.studio .brand strong {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  letter-spacing: 0;
+}
+.studio nav {
+  gap: 2.4rem;
+}
+.studio nav a {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Hero: capa de revista */
+.studio-hero {
+  position: relative;
+  background: var(--surface);
+  overflow: hidden;
+}
+.studio-hero::before {
+  content: "B";
+  position: absolute;
+  right: -2%;
+  bottom: -18%;
+  font-family: var(--serif);
+  font-size: clamp(20rem, 48vw, 44rem);
+  line-height: 1;
+  color: var(--blush);
+  pointer-events: none;
+}
+.studio-hero .hero-inner {
+  position: relative;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  min-height: min(86vh, 760px);
+}
+.studio-hero .photo {
+  border: 0;
+  outline: 1px solid var(--ink);
+  outline-offset: 14px;
+  margin: 14px;
+}
+.studio-hero .photo img {
+  aspect-ratio: 4 / 5;
+  object-position: 50% 30%;
+}
+.studio-hero .hero-description {
+  color: var(--ink);
+}
+
+/* Introdução editorial */
+.studio .editorial {
+  border-bottom: 1px solid var(--ink);
+}
+.studio .editorial .section-heading p {
+  font-size: 1.1rem;
+}
+
+/* Serviços em índice */
+.studio .offer-grid {
+  counter-reset: servico;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+.studio .offer-card {
+  counter-increment: servico;
+  display: grid;
+  grid-template-columns: 4.5rem 1.2fr 1.6fr auto;
+  grid-template-areas: "n h p a" "n t p a";
+  align-items: center;
+  gap: 0.2rem 2rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  padding: 2rem 0;
+  transition: padding-left 0.25s, background-color 0.25s;
+}
+.studio .offer-card:hover {
+  background: var(--surface);
+  padding-left: 1rem;
+}
+.studio .offer-card::before {
+  grid-area: n;
+  content: counter(servico, decimal-leading-zero);
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+.studio .offer-icon {
+  display: none;
+}
+.studio .offer-card .tag {
+  grid-area: t;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+}
+.studio .offer-card h3 {
+  grid-area: h;
+}
+.studio .offer-card p {
+  grid-area: p;
+  max-width: 48ch;
+}
+.studio .offer-actions {
+  grid-area: a;
+  width: auto;
+  margin: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+/* Destaques, FAQ, contato */
+.studio .features {
+  background: #2b1227;
+  --ink: #fbf6ef;
+  --muted: #e4d3d6;
+  --primary: var(--blush);
+  color: #fbf6ef;
+}
+.studio .features .feature-grid > div {
+  border-left: 0;
+  border-top: 1px solid rgba(251, 246, 239, 0.4);
+  padding: 1.2rem 0 0;
+}
+.studio .features h3 {
+  font-size: 2rem;
+}
+.studio summary {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.studio .contact-panel {
+  background: var(--surface);
+}
+.studio footer {
+  border-top: 0;
+}
+.studio .float {
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+@media (max-width: 1000px) {
+  .studio .offer-card {
+    grid-template-columns: 3.5rem 1fr auto;
+    grid-template-areas: "n h a" "n t a" "n p p";
+  }
+}
 @media (max-width: 700px) {
-  .studio .hero-inner {
+  .studio h1 {
+    font-size: clamp(3.6rem, 21vw, 5.4rem);
+  }
+  .studio-hero .hero-inner {
     grid-template-columns: 1fr;
-    gap: 2rem;
     min-height: 0;
   }
+  .studio-hero::before {
+    bottom: auto;
+    top: 36%;
+  }
+  .studio .offer-card {
+    grid-template-columns: 3rem 1fr;
+    grid-template-areas: "n h" "n t" "n p" "n a";
+  }
+  .studio .offer-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+  .studio .offer-card:hover {
+    padding-left: 0;
+  }
+}
+
+.studio footer .brand-mark {
+  color: #fff;
+  border-color: #fff;
 }
