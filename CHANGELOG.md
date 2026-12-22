@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 — 21/12/2026
+
+- Acessibilidade: o link da marca deixa de usar aria-label divergente do texto visível (auditoria label-content-name-mismatch do Lighthouse).
+
 ## 1.1.0 — 21/12/2026
 
 - Adicionados repositório Git próprio, workflow de GitHub Pages e exportação estática condicionada a GITHUB_PAGES=true.

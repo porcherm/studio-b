@@ -8,7 +8,7 @@ import { OfferCard } from "./Offers";
 
 export function Brand() {
   return (
-    <Link href="/" className="brand" aria-label={business.name + " - Início"}>
+    <Link href="/" className="brand">
       <span className="brand-mark" aria-hidden="true">
         {business.mark}
       </span>
