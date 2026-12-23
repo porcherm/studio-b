@@ -27,6 +27,14 @@ export default function Home() {
         </div>
       </section>
       <section className="wrap section editorial">
+        <p className="eyebrow">Seu momento, seu estilo</p>
+        <h2>Beleza que acompanha o seu dia.</h2>
+        <p>
+          Escolha o tipo de atendimento que você procura e converse com a
+          equipe sobre o resultado que deseja.
+        </p>
+      </section>
+      <section className="wrap section editorial">
         <Heading
           title="Encontre o cuidado que combina com você"
           description={business.intro}
